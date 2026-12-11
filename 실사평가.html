@@ -1291,6 +1291,33 @@ function downloadBizAllCsv() {
   a.download = '업체기본정보_' + new Date().toISOString().slice(0,10) + '.csv'; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+// ── 업체명 선택 시 자동 불러오기 ──
+let _bizAutoTimer = null, _bizAutoLast = '';
+function knownCompany(name) {
+  if (!name) return false;
+  if (BIZ_ALL.some(d => d['업체명'] === name)) return true;
+  return [...($('companyList')?.options || [])].some(o => o.value === name);
+}
+async function autoLoadBiz(name) {
+  name = String(name || '').trim();
+  if (!knownCompany(name)) { _bizAutoLast = ''; return; }
+  if (name === _bizAutoLast || getUrl().length < 30) return;
+  _bizAutoLast = name;
+  let d = null;
+  try { const r = await apiGet({ action:'getBizInfo', company:name }); if (r.result === 'ok') d = r; } catch (e) {}
+  if (!d) d = BIZ_ALL.find(x => x['업체명'] === name);
+  if (!d) { _bizAutoLast = ''; return; }
+  if ($('biz_업체명').value.trim() !== name && $('biz_load_name').value.trim() !== name) return;
+  fillBizForm(d); $('biz_업체명').value = name; $('biz_load_name').value = name;
+  updateBizSummaryCards(); updateBizCharts();
+  toast(`${name} 기본정보를 자동으로 불러왔습니다.`);
+}
+function bizAutoHook(id) {
+  const el = $(id); if (!el) return;
+  const run = () => { clearTimeout(_bizAutoTimer); _bizAutoTimer = setTimeout(() => autoLoadBiz(el.value), 250); };
+  el.addEventListener('input', run); el.addEventListener('change', run);
+}
+document.addEventListener('DOMContentLoaded', () => { bizAutoHook('biz_업체명'); bizAutoHook('biz_load_name'); });
 async function loadBizInfo() {
   const company = $('biz_load_name').value.trim();
   if (!company) { toast('불러올 업체명을 입력해주세요.', true); return; }
