@@ -417,9 +417,29 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
         <div class="toolbar">
           <input id="biz_load_name" class="input" list="companyList" style="width:200px" placeholder="저장된 업체명">
           <button class="btn" onclick="loadBizInfo()">불러오기</button>
+          <button class="btn" onclick="openBizAll()">전체 업체 보기</button>
           <button class="btn" onclick="resetBizForm()">초기화</button>
           <button class="btn btn-primary" id="bizSaveBtn" onclick="saveBizInfo()">시트에 저장</button>
         </div>
+      </div>
+      <div class="card" id="bizAllCard" style="display:none;margin-bottom:16px">
+        <div class="card-h" style="flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:10px"><h3 class="serif">전체 업체 기본정보</h3><span class="chip" id="bizAllCount">0개사</span></div>
+          <div class="toolbar">
+            <input id="bizAllSearch" class="input" style="width:200px;padding:7px 12px" placeholder="업체명·ITEM·대표 검색" oninput="renderBizAll()">
+            <button class="btn" onclick="openBizAll(true)">새로고침</button>
+            <button class="btn" onclick="downloadBizAllCsv()">CSV 다운로드</button>
+            <button class="btn" onclick="$('bizAllCard').style.display='none'">닫기</button>
+          </div>
+        </div>
+        <div id="bizAllLoading" class="hidden empty"><div class="spinner"></div>불러오는 중...</div>
+        <div class="table-wrap" style="max-height:420px;overflow:auto">
+          <table class="tbl">
+            <thead><tr><th>#</th><th style="text-align:left">업체명</th><th>ITEM</th><th>대표이사</th><th style="text-align:left">업종</th><th>전화</th><th>FAX</th><th>총인원</th><th>신용등급</th><th style="text-align:left">주소(본사)</th><th>저장일시</th></tr></thead>
+            <tbody id="bizAllBody"></tbody>
+          </table>
+        </div>
+        <p class="muted" style="font-size:12px;padding:8px 16px 14px">업체명을 누르면 아래 입력폼으로 불러옵니다.</p>
       </div>
       <div class="biz-wrap">
         <div style="display:grid;gap:16px">
@@ -1212,6 +1232,64 @@ async function saveBizInfo() {
     else toast('저장 실패: ' + (r.message || ''), true);
   } catch (e) { toast('오류: ' + e.message, true); }
   finally { btn.textContent = '시트에 저장'; btn.disabled = false; }
+}
+// ── 전체 업체 기본정보 ──
+let BIZ_ALL = [], BIZ_VIEW = [];
+async function fetchBizAll() {
+  // 1순위: Apps Script getAllBizInfo (업체기본정보 시트 전체)
+  try {
+    const r = await apiGet({ action:'getAllBizInfo' });
+    if (r.result === 'ok' && Array.isArray(r.items)) return r.items;
+  } catch (e) {}
+  // 대체: 업체 목록으로 한 곳씩 조회 (getAllBizInfo 미배포 시)
+  const c = await apiGet({ action:'getCompanies' });
+  const names = (c.companies || []);
+  const res = await Promise.all(names.map(n => apiGet({ action:'getBizInfo', company:n }).catch(() => null)));
+  return res.filter(r => r && r.result === 'ok');
+}
+async function openBizAll(force) {
+  if (!requireUrl()) return;
+  $('bizAllCard').style.display = '';
+  if (BIZ_ALL.length && !force) { renderBizAll(); return; }
+  $('bizAllLoading').classList.remove('hidden'); $('bizAllBody').innerHTML = '';
+  try {
+    BIZ_ALL = (await fetchBizAll()).filter(d => String(d['업체명'] || '').trim());
+    BIZ_ALL.sort((a, b) => String(a['업체명']).localeCompare(String(b['업체명']), 'ko'));
+    renderBizAll();
+    const dl = $('companyList'); const have = new Set([...dl.options].map(o => o.value));
+    BIZ_ALL.forEach(d => { if (!have.has(d['업체명'])) dl.insertAdjacentHTML('beforeend', `<option value="${esc(d['업체명'])}">`); });
+  } catch (e) { toast('전체 불러오기 실패: ' + e.message, true); }
+  finally { $('bizAllLoading').classList.add('hidden'); }
+}
+function renderBizAll() {
+  const q = ($('bizAllSearch').value || '').trim().toLowerCase();
+  const rows = BIZ_ALL.filter(d => !q || ['업체명','ITEM현황','대표이사','업종'].some(k => String(d[k] || '').toLowerCase().includes(q)));
+  BIZ_VIEW = rows;
+  $('bizAllCount').textContent = rows.length + '개사';
+  $('bizAllBody').innerHTML = rows.length ? rows.map((d, i) => `<tr>
+    <td>${i + 1}</td><td class="co" onclick="pickBizAll(${i})">${esc(d['업체명'])}</td>
+    <td>${esc(d['ITEM현황'])}</td><td>${esc(d['대표이사'])}</td><td style="text-align:left">${esc(d['업종'])}</td>
+    <td>${esc(d['전화번호'])}</td><td>${esc(d['FAX'])}</td><td>${esc(d['총인원'])}</td><td>${esc(d['신용등급'])}</td>
+    <td style="text-align:left;max-width:260px;overflow:hidden;text-overflow:ellipsis" title="${esc(d['주소_본사'])}">${esc(d['주소_본사'])}</td>
+    <td>${esc(d['저장일시'])}</td></tr>`).join('') : '<tr><td colspan="11" class="muted">표시할 업체가 없습니다</td></tr>';
+}
+function pickBizAll(idx) {
+  const d = BIZ_VIEW[idx]; if (!d) return; const name = d['업체명'];
+  fillBizForm(d); $('biz_load_name').value = name; updateBizSummaryCards(); updateBizCharts();
+  toast(`${name} 기본정보를 불러왔습니다.`);
+  document.querySelector('.biz-wrap')?.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+function downloadBizAllCsv() {
+  if (!BIZ_ALL.length) { toast('먼저 전체 업체를 불러와주세요.', true); return; }
+  const cols = ['업체명','대표이사','주소_본사','주소_공장','전화번호','FAX','총인원','관리직','생산직','품질인원','평균근속연수',
+    '이직률_전년도','이직률_당해','노조유무','교대조','업종','신용등급','year1','year2','year3','매출_y1','매출_y2','매출_y3',
+    '부채비율_y1','부채비율_y2','부채비율_y3','인원_y1','인원_y2','인원_y3','ITEM현황','비고','저장일시'];
+  const cell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const csv = '\uFEFF' + [cols.map(cell).join(','), ...BIZ_ALL.map(d => cols.map(k => cell(d[k])).join(','))].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8' }));
+  a.download = '업체기본정보_' + new Date().toISOString().slice(0,10) + '.csv'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 async function loadBizInfo() {
   const company = $('biz_load_name').value.trim();
