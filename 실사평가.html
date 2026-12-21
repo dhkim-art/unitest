@@ -369,6 +369,46 @@ table.tbl{font-size:13.5px}
 .topbar b{color:#fff}
 .btn-ghost{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
 .mono{font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+/* ═══════════ v13 추가 (업체 선택 · 동기화 · 표) ═══════════ */
+.picker{position:relative}
+.picker .input{padding-right:34px}
+.pk-clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:8px;background:transparent;color:var(--faint);font-size:18px;line-height:1}
+.pk-clr:hover{background:#F1F5F9;color:var(--ink)}
+.pk-dd{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:80;background:#fff;border:1px solid var(--line-2);border-radius:12px;box-shadow:0 18px 40px -16px rgba(15,23,42,.35);max-height:320px;overflow:auto;padding:6px}
+.pk-it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;cursor:pointer}
+.pk-it b{font-weight:600;font-size:14px}
+.pk-it span{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.pk-it:hover,.pk-it.on{background:var(--accent-soft)}
+.pk-new{padding:10px;border-radius:9px;color:var(--accent);font-weight:600;cursor:pointer;border-top:1px dashed var(--line)}
+.pk-new:hover{background:var(--accent-soft)}
+.pk-empty{padding:14px;color:var(--muted);text-align:center}
+.tg{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:#EEF2F7;color:var(--muted);white-space:nowrap}
+.tg.ok{background:var(--gB-s);color:var(--gB)} .tg.prog{background:var(--gC-s);color:#8a6a0e} .tg.mine{background:var(--accent-soft);color:var(--accent)}
+.info-box{border:1px solid var(--line);background:#F8FAFC;border-radius:12px;padding:10px 12px;font-size:13px}
+.info-box:empty{display:none}
+.info-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.team-dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.team-dots span{font-size:11.5px;padding:3px 9px;border-radius:99px;background:#EEF2F7;color:var(--faint);font-weight:600}
+.team-dots span.on{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.crit-grid{display:grid;gap:4px;border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.crit-grid div{display:grid;grid-template-columns:34px 1fr;gap:6px}
+.sync{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.sync button{border:1px solid var(--line-2);background:#fff;border-radius:8px;height:28px;padding:0 10px;font-size:12px;font-weight:600}
+.sync button.spin::before{content:'';display:inline-block;width:10px;height:10px;margin-right:6px;border:2px solid var(--line-2);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;vertical-align:-1px}
+.side .sync{color:#94A3B8;margin-top:8px}
+.side .sync button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#E2E8F0}
+.lg-btn{display:flex;align-items:center;gap:6px;border:1px solid transparent;background:transparent;border-radius:10px;padding:3px 8px 3px 3px}
+.lg-btn:hover{background:#F1F5F9}.lg-btn.on{border-color:var(--accent);background:var(--accent-soft)}
+th[data-sort]{cursor:pointer}th[data-sort]:hover{color:var(--ink)}th.sorted{color:var(--accent)!important}
+.btn-chk{background:var(--t3-soft)!important;color:var(--t3)!important;border-color:transparent!important}
+.res-team{padding:12px 20px;background:#F8FAFC;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.detail-biz{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:6px}
+#bizAllBody tr{cursor:pointer}
+#bizAllBody .addr{text-align:left;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+details.conn-set summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-weight:600;list-style:none}
+details.conn-set summary::-webkit-details-marker{display:none}
+@media print{.side,.topbar,.submit-bar,.toolbar,#toast{display:none!important}.page{padding:0}.card{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -377,12 +417,12 @@ table.tbl{font-size:13.5px}
   <aside class="side">
     <div class="brand">
       <div class="brand-mark"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg></div>
-      <div><h1 class="serif">협력사 실사 평가</h1><small>Supplier Audit · v12</small></div>
+      <div><h1 class="serif">협력사 실사 평가</h1><small>Supplier Audit · v13</small></div>
     </div>
     <div id="sideNav"></div>
     <div class="side-foot">
       <div class="conn" id="connSide"><i></i><span>연결 확인 전</span></div>
-      <button class="btn btn-sm btn-ghost" style="padding:4px 0;margin-top:6px;color:var(--accent)" onclick="go('home');document.getElementById('globalScriptUrl').focus()">연결 설정 →</button>
+      <div class="sync"><span id="syncLabel"></span><button id="syncBtn" onclick="syncAll(true)" style="margin-left:auto">새로고침</button></div>
     </div>
   </aside>
 
@@ -405,17 +445,19 @@ table.tbl{font-size:13.5px}
           <p>팀별로 현장 평가를 입력하면 구글 시트에 자동 저장되고, 3개 팀이 모두 제출되면 종합 등급이 확정됩니다.</p>
           <div class="flow"><span>① 팀별 평가 입력</span><span>② 구글 시트 자동 저장</span><span>③ 3팀 제출 → 등급 확정</span><span>④ 대시보드 취합 확인</span></div>
         </div>
-        <div class="card card-b">
-          <label class="label" for="globalScriptUrl">Google Apps Script 웹앱 URL</label>
-          <div style="display:flex;gap:8px">
-            <input type="url" id="globalScriptUrl" class="input" placeholder="https://script.google.com/macros/s/.../exec">
-            <button class="btn btn-dark" onclick="saveUrl()">저장</button>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:8px">
+        <div class="card card-b" style="display:grid;gap:12px;align-content:start">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
             <div class="conn" id="connHome"><i></i><span>연결 확인 전</span></div>
-            <button class="btn btn-sm" onclick="testConnection(true)">연결 테스트</button>
+            <div class="sync"><button onclick="syncAll(true)">지금 동기화</button></div>
           </div>
-          <p class="faint" style="font-size:12px;margin:10px 0 0">URL은 이 기기 브라우저에만 저장됩니다.</p>
+          <p class="muted" style="margin:0;font-size:13px">구글 시트와 자동 연결됩니다. 업체·평가 목록은 이 기기에 저장해 두고 화면을 열 때마다 최신으로 맞춥니다.</p>
+          <details class="conn-set"><summary>연결 주소 변경 (관리자용) ▾</summary>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <input type="url" id="globalScriptUrl" class="input" placeholder="https://script.google.com/macros/s/.../exec">
+              <button class="btn btn-dark" onclick="saveUrl()">저장</button>
+            </div>
+            <button class="btn btn-sm" style="margin-top:8px" onclick="resetUrl()">기본 주소로 되돌리기</button>
+          </details>
         </div>
       </div>
 
@@ -469,12 +511,13 @@ table.tbl{font-size:13.5px}
             <div id="catProgressArea" style="margin-top:14px;display:grid;gap:9px"></div>
           </div>
           <div class="card card-b" style="display:grid;gap:12px">
-            <div><label class="label" for="companyName">업체명 <span class="req">*</span></label><input id="companyName" class="input" list="companyList" placeholder="피평가 업체명" style="font-weight:700" oninput="saveDraft()"></div>
+            <div><label class="label" for="companyName">업체명 <span class="req">*</span></label><input id="companyName" class="input" placeholder="업체명 검색 · 선택" style="font-weight:700"></div>
             <div class="grid g2" style="gap:10px">
               <div><label class="label" for="evaluatorName">평가자 (성명/직위)</label><input id="evaluatorName" class="input" placeholder="홍길동/대리" oninput="saveDraft()"></div>
-              <div><label class="label" for="evalDate">평가일자</label><input id="evalDate" type="date" class="input" oninput="saveDraft()"></div>
+              <div><label class="label" for="evalDate">평가일자</label><input id="evalDate" type="date" class="input"></div>
             </div>
-            <p class="faint" style="font-size:12px;margin:0">같은 업체·같은 평가일자로 3개 팀이 각각 전송해야 하나로 합쳐집니다.</p>
+            <div class="info-box" id="evalInfo"></div>
+            <p class="faint" style="font-size:12px;margin:0">같은 업체·같은 평가일자로 3개 팀이 각각 전송하면 하나로 합쳐집니다. 진행 중인 평가가 있는 업체를 고르면 평가일자를 자동으로 맞춥니다.</p>
           </div>
         </div>
         <div id="checklistContainer"></div>
@@ -493,6 +536,7 @@ table.tbl{font-size:13.5px}
         <div><h2 class="serif">종합 대시보드</h2><p>진행현황 관리 · 취합자 확인</p></div>
         <div class="toolbar">
           <button class="btn" id="checkedViewBtn" onclick="toggleCheckedView()">확인완료 숨기기</button>
+          <button class="btn" onclick="downloadListCsv()">CSV</button>
           <button class="btn btn-dark" onclick="loadList()">새로고침</button>
         </div>
       </div>
@@ -517,12 +561,11 @@ table.tbl{font-size:13.5px}
             <input id="searchInput" class="input" style="width:220px;padding:7px 12px" placeholder="업체명 검색" oninput="filterList()">
           </div>
         </div>
-        <div id="dashLoading" class="hidden empty"><div class="spinner"></div>불러오는 중...</div>
-        <div id="emptyState" class="empty">목록을 불러오려면 새로고침을 눌러주세요</div>
+                <div id="emptyState" class="empty">불러오는 중…</div>
         <div class="table-wrap" id="summaryTableWrap">
           <table class="tbl">
             <thead><tr>
-              <th>등급</th><th style="text-align:left">업체명</th><th>평가일자</th><th>상태</th><th>총점</th>
+              <th>등급</th><th style="text-align:left" data-sort="name" onclick="setSort('name')">업체명 ↕</th><th data-sort="date" onclick="setSort('date')">평가일자 ↕</th><th>상태</th><th data-sort="total" onclick="setSort('total')">총점 ↕</th>
               <th>🛒 구매 /36</th><th>🔬 품질인수 /32</th><th>📦 품질출하 /32</th>
               <th>평가자 (구매 · 인수 · 출하)</th><th>사진</th><th>취합확인</th><th>상태 변경</th><th></th>
             </tr></thead>
@@ -536,7 +579,7 @@ table.tbl{font-size:13.5px}
     <section id="screen-detail" class="screen"><div class="page">
       <div class="page-head">
         <div><button class="btn btn-sm btn-ghost" style="padding-left:0;color:var(--muted)" onclick="go('dashboard')">← 대시보드</button>
-          <h2 class="serif" id="detailTitle">-</h2><p id="detailSubtitle">-</p></div>
+          <h2 class="serif" id="detailTitle">-</h2><p id="detailSubtitle">-</p><div class="detail-biz" id="detailBiz"></div></div>
         <div class="toolbar"><button class="btn" onclick="window.print()">인쇄</button></div>
       </div>
       <div class="card card-b" style="margin-bottom:16px">
@@ -562,12 +605,10 @@ table.tbl{font-size:13.5px}
     <!-- ═════════ 업체 기본정보 ═════════ -->
     <section id="screen-biz" class="screen"><div class="page">
       <div class="page-head">
-        <div><h2 class="serif">업체 기본정보</h2><p>저장 시 [업체기본정보] 시트에 새 행으로 쌓이고, [평가데이터]의 같은 업체 행에도 반영됩니다.</p></div>
+        <div><h2 class="serif">업체 기본정보</h2><p>업체를 고르면 저장된 정보가 바로 채워집니다. 같은 업체는 기존 행을 수정하고, 새 업체는 새로 등록합니다.</p></div>
         <div class="toolbar">
-          <input id="biz_load_name" class="input" list="companyList" style="width:200px" placeholder="저장된 업체명">
-          <button class="btn" onclick="loadBizInfo()">불러오기</button>
-          <button class="btn" onclick="openBizAll()">전체 업체 보기</button>
-          <button class="btn" onclick="resetBizForm()">초기화</button>
+          <button class="btn" id="bizAllToggle" onclick="openBizAll()">전체 업체 보기</button>
+          <button class="btn" onclick="resetBizForm()">새로 입력</button>
           <button class="btn btn-primary" id="bizSaveBtn" onclick="saveBizInfo()">시트에 저장</button>
         </div>
       </div>
@@ -576,25 +617,22 @@ table.tbl{font-size:13.5px}
           <div style="display:flex;align-items:center;gap:10px"><h3 class="serif">전체 업체 기본정보</h3><span class="chip" id="bizAllCount">0개사</span></div>
           <div class="toolbar">
             <input id="bizAllSearch" class="input" style="width:200px;padding:7px 12px" placeholder="업체명·ITEM·대표 검색" oninput="renderBizAll()">
-            <button class="btn" onclick="openBizAll(true)">새로고침</button>
             <button class="btn" onclick="downloadBizAllCsv()">CSV 다운로드</button>
-            <button class="btn" onclick="$('bizAllCard').style.display='none'">닫기</button>
           </div>
         </div>
-        <div id="bizAllLoading" class="hidden empty"><div class="spinner"></div>불러오는 중...</div>
         <div class="table-wrap" style="max-height:420px;overflow:auto">
           <table class="tbl">
-            <thead><tr><th>#</th><th style="text-align:left">업체명</th><th>ITEM</th><th>대표이사</th><th style="text-align:left">업종</th><th>전화</th><th>FAX</th><th>총인원</th><th>신용등급</th><th style="text-align:left">주소(본사)</th><th>저장일시</th></tr></thead>
+            <thead><tr><th>#</th><th style="text-align:left">업체명</th><th>최근 평가</th><th>ITEM</th><th>대표이사</th><th>전화</th><th>총인원</th><th style="text-align:left">주소(본사)</th><th>저장일시</th></tr></thead>
             <tbody id="bizAllBody"></tbody>
           </table>
         </div>
-        <p class="muted" style="font-size:12px;padding:8px 16px 14px">업체명을 누르면 아래 입력폼으로 불러옵니다.</p>
+        <p class="muted" style="font-size:12px;padding:8px 16px 14px">행을 누르면 아래 입력폼으로 불러옵니다.</p>
       </div>
       <div class="biz-wrap">
         <div style="display:grid;gap:16px">
-          <div class="card"><div class="card-h"><h3>일반현황</h3></div><div class="card-b" style="display:grid;gap:14px">
+          <div class="card"><div class="card-h"><h3>일반현황</h3><span id="bizState"></span></div><div class="card-b" style="display:grid;gap:14px">
             <div class="grid g3" style="gap:12px">
-              <div><label class="label">업체명 <span class="req">*</span></label><input id="biz_업체명" class="input" list="companyList" style="font-weight:700" oninput="updateBizSummaryCards()"></div>
+              <div><label class="label">업체명 <span class="req">*</span></label><input id="biz_업체명" class="input" placeholder="업체명 검색 · 선택" style="font-weight:700"></div>
               <div><label class="label">대표이사</label><input id="biz_대표이사" class="input"></div>
               <div><label class="label">업종</label><input id="biz_업종" class="input" placeholder="예: 제조업"></div>
             </div>
@@ -662,21 +700,25 @@ table.tbl{font-size:13.5px}
     </div></section>
   </div>
 </div>
-<datalist id="companyList"></datalist>
 <div id="toast"></div>
 <script>
 // ══════════════════════════════════════
-// 설정 & 상수
+// 설정 & 상수  (v13 · 2026-12-21)
 // ══════════════════════════════════════
-let SCRIPT_URL   = localStorage.getItem('evalScriptUrl') || '';
+const DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbxQnHsYEjvipr0J6UPhWgbrnrefySBt6oYbtgqm9UVdBNBWqLmGh-jO-_e5hL9uCSZd/exec';
+let SCRIPT_URL   = localStorage.getItem('evalScriptUrl') || DEFAULT_URL;
 let currentTeam  = null;
 let currentView  = 'home';
-let photoStore   = {};          // { itemId: dataURL }
+let photoStore   = {};
 let photoPending = new Set();
 let radarInst = null, barInst = null;
-let listData = [], viewRows = [];
+let viewRows = [];
 let currentTab = 'all';
 let hideChecked = false;
+
+// 공용 데이터 (bootstrap 1회 조회 + 기기 캐시)
+const DB = { companies:[], biz:{}, list:[], at:'', loaded:false, legacy:false };
+const resultCache = {};
 
 const teamCfg = {
   '구매':     { label:'구매팀',        emoji:'🛒', max:36, color:'var(--t1)', soft:'var(--t1-soft)', hex:'#3B6E8F' },
@@ -684,7 +726,6 @@ const teamCfg = {
   '품질출하': { label:'품질출하팀',     emoji:'📦', max:32, color:'var(--t3)', soft:'var(--t3-soft)', hex:'#80609A' }
 };
 const TEAMS = ['구매','품질인수','품질출하'];
-
 const gradeMap = [
   [90,'A등급','거래유지 · 신규개발 참여 우선','var(--gA)'],
   [80,'B등급','거래유지','var(--gB)'],
@@ -696,8 +737,6 @@ const gradeRange = {A:'90점~',B:'80~89점',C:'70~79점',D:'60~69점',E:'60점 �
 const gradeShort = {A:'신규개발 우선',B:'거래유지',C:'재평가·지도',D:'지도활동',E:'거래중지'};
 const scoreLabel = {1:'미흡',2:'보통',3:'양호',4:'우수'};
 const scoreColor = {1:'var(--s1)',2:'var(--s2)',3:'var(--s3)',4:'var(--s4)'};
-
-// 전체 25개 항목
 const allItems = [
     {id:'1-1',team:'구매',cat:'경영일반',title:'경영상황 및 방침·목표 수립·실적관리',
      details:'매출액 추이 및 재무안정성 / 품질방침·목표 수립·KPI 관리 / 내부심사 및 경영검토 정기실시',
@@ -781,26 +820,25 @@ const ITEMS_ORDER = allItems.map(i => i.id);
 // 공통 유틸
 // ══════════════════════════════════════
 const $ = id => document.getElementById(id);
-function esc(s) {
-  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const normName = s => String(s || '').replace(/\(주\)|㈜|주식회사|\(유\)|유한회사|\s+/g, '').toLowerCase();
 let toastTimer = null;
 function toast(msg, isErr) {
-  const t = $('toast');
-  t.textContent = msg;
-  t.className = 'show' + (isErr ? ' err' : '');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.className = '', isErr ? 5000 : 3200);
+  const t = $('toast'); t.textContent = msg; t.className = 'show' + (isErr ? ' err' : '');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = '', isErr ? 5000 : 3000);
 }
-function getUrl() { return SCRIPT_URL || localStorage.getItem('evalScriptUrl') || ''; }
+function getUrl() { return SCRIPT_URL || DEFAULT_URL; }
 function requireUrl() {
-  if (getUrl().length < 30) { toast('Apps Script URL을 먼저 설정해주세요.', true); go('home'); $('globalScriptUrl').focus(); return false; }
+  if (getUrl().length < 30) { toast('Apps Script URL을 먼저 설정해주세요.', true); go('home'); return false; }
   return true;
 }
-async function apiGet(params) {
-  const qs = new URLSearchParams(params).toString();
-  const res = await fetch(`${getUrl()}?${qs}`);
-  return res.json();
+async function apiGet(params, timeoutMs = 25000) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${getUrl()}?${new URLSearchParams(params)}`, { signal:ctl.signal });
+    return await res.json();
+  } catch (e) { throw new Error(e.name === 'AbortError' ? '응답 시간 초과' : e.message); }
+  finally { clearTimeout(t); }
 }
 async function apiPost(payload) {
   const res = await fetch(getUrl(), { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) });
@@ -808,45 +846,177 @@ async function apiPost(payload) {
 }
 function gradeInfo(total) { for (const g of gradeMap) if (total >= g[0]) return g; return gradeMap[gradeMap.length-1]; }
 function gradeLetter(g) { return g && g !== '-' ? String(g)[0] : ''; }
-function gradeBadge(g, done) {
-  const L = done ? gradeLetter(g) : '';
-  return `<span class="grade ${L ? 'g'+L : 'gX'}">${L || '…'}</span>`;
+function gradeBadge(g, done) { const L = done ? gradeLetter(g) : ''; return `<span class="grade ${L ? 'g'+L : 'gX'}">${L || '…'}</span>`; }
+const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+
+// ══════════════════════════════════════
+// 데이터 동기화 (bootstrap 1회 → 화면 전체 사용)
+// ══════════════════════════════════════
+const BOOT_KEY = 'evalBoot_v13';
+function applyBoot(b) {
+  DB.companies = b.companies || [];
+  DB.biz = {}; (b.biz || []).forEach(x => { const k = normName(x['업체명']); if (k) DB.biz[k] = x; });
+  DB.list = (b.list || []).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d.date));
+  DB.at = b.at || ''; DB.loaded = true;
+  const names = new Set(DB.companies.map(c => String(c).trim()));
+  Object.values(DB.biz).forEach(x => names.add(String(x['업체명']).trim()));
+  DB.list.forEach(d => names.add(d.company));
+  DB.companies = [...names].filter(Boolean).sort((a, b) => a.localeCompare(b, 'ko'));
+  $('syncLabel').textContent = DB.at ? '동기화 ' + DB.at.slice(5, 16) : '';
+}
+function saveBootCache() {
+  try { localStorage.setItem(BOOT_KEY, JSON.stringify({ companies:DB.companies, biz:Object.values(DB.biz), list:DB.list, at:DB.at, url:getUrl() })); } catch (e) {}
+}
+function loadBootCache() {
+  try { const b = JSON.parse(localStorage.getItem(BOOT_KEY) || 'null'); if (b && b.url === getUrl()) { applyBoot(b); return true; } } catch (e) {}
+  return false;
+}
+let syncing = null;
+async function syncAll(fresh) {
+  if (getUrl().length < 30) { setConn('', 'URL 미설정'); return; }
+  if (syncing) return syncing;
+  setConn('', '동기화 중...'); $('syncBtn')?.classList.add('spin');
+  syncing = (async () => {
+    try {
+      let b = await apiGet(fresh ? { action:'bootstrap', fresh:'1' } : { action:'bootstrap' });
+      if (b.result !== 'ok') b = await legacyBoot();   // 구버전 스크립트 대비
+      applyBoot(b); saveBootCache();
+      setConn('ok', '연결됨 · ' + (b.sheet || '시트') + (DB.legacy ? ' (스크립트 구버전)' : ''));
+      refreshCurrentView();
+    } catch (e) {
+      setConn('bad', '연결 실패');
+      if (!DB.loaded) toast('구글 시트 연결 실패: ' + e.message, true);
+    } finally { syncing = null; $('syncBtn')?.classList.remove('spin'); }
+  })();
+  return syncing;
+}
+async function legacyBoot() {
+  DB.legacy = true;
+  const [c, l, a] = await Promise.all([
+    apiGet({ action:'getCompanies' }).catch(() => ({})),
+    apiGet({ action:'getList' }).catch(() => ({})),
+    apiGet({ action:'getAllBizInfo' }).catch(() => ({}))
+  ]);
+  return { result:'ok', companies:c.companies || [], list:l.list || [], biz:a.items || [], at:new Date().toLocaleString('sv').slice(0,19) };
+}
+function refreshCurrentView() {
+  if (currentView === 'dashboard') { renderStats(); filterList(); }
+  if (currentView === 'biz' && $('bizAllCard').style.display !== 'none') renderBizAll();
+  if (teamCfg[currentView]) showEvalInfo();
+}
+function setConn(state, text) {
+  ['connSide','connTop','connHome'].forEach(id => {
+    const el = $(id); if (!el) return;
+    el.className = 'conn' + (state ? ' ' + state : '');
+    el.querySelector('span').textContent = id === 'connTop' ? (state === 'ok' ? '연결됨' : state === 'bad' ? '연결 실패' : '…') : text;
+  });
+}
+function saveUrl() {
+  const v = $('globalScriptUrl').value.trim();
+  SCRIPT_URL = v || DEFAULT_URL;
+  if (v && v !== DEFAULT_URL) localStorage.setItem('evalScriptUrl', v); else localStorage.removeItem('evalScriptUrl');
+  $('globalScriptUrl').value = SCRIPT_URL;
+  toast('연결 주소를 저장했습니다.');
+  syncAll(true);
+}
+function resetUrl() { $('globalScriptUrl').value = ''; saveUrl(); }
+
+// 업체별 최근 평가 기록
+function recordsOf(name) { const k = normName(name); return DB.list.filter(d => normName(d.company) === k).sort((a, b) => b.date.localeCompare(a.date)); }
+function bizOf(name) { return DB.biz[normName(name)] || null; }
+
+// ══════════════════════════════════════
+// 업체 선택 박스 (검색형 드롭다운)
+// ══════════════════════════════════════
+function makePicker(inputId, onPick, opts = {}) {
+  const inp = $(inputId); if (!inp) return;
+  const wrap = document.createElement('div'); wrap.className = 'picker';
+  inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp);
+  inp.setAttribute('autocomplete', 'off');
+  const dd = document.createElement('div'); dd.className = 'pk-dd hidden'; wrap.appendChild(dd);
+  const clr = document.createElement('button'); clr.type = 'button'; clr.className = 'pk-clr'; clr.textContent = '×'; clr.title = '지우기';
+  wrap.appendChild(clr);
+  let items = [], hi = -1, picked = '';
+  const meta = name => {
+    const recs = recordsOf(name), r = recs[0], b = bizOf(name), tags = [];
+    if (r) {
+      const n = TEAMS.filter(t => r.submitted?.[t]).length;
+      tags.push(r.status === '완료' ? `<span class="tg ok">${esc(gradeLetter(r.grade) || '완료')} · ${esc(r.total)}점</span>` : `<span class="tg prog">진행 ${n}/3</span>`);
+      if (opts.team) tags.push(r.submitted?.[opts.team] ? '<span class="tg mine">우리팀 제출</span>' : '');
+    }
+    if (b) tags.push(`<span class="tg">${esc(b['ITEM현황'] || '기본정보')}</span>`);
+    return tags.join('');
+  };
+  const render = () => {
+    const q = normName(inp.value);
+    items = DB.companies.filter(c => !q || normName(c).includes(q)).slice(0, 60);
+    const exact = items.some(c => normName(c) === q);
+    dd.innerHTML = (items.length ? items.map((c, i) => `<div class="pk-it ${i === hi ? 'on' : ''}" data-i="${i}"><b>${esc(c)}</b><span>${meta(c)}</span></div>`).join('') : '')
+      + (inp.value.trim() && !exact ? `<div class="pk-new" data-new="1">＋ "${esc(inp.value.trim())}" 새 업체로 입력</div>` : '')
+      + (!items.length && !inp.value.trim() ? `<div class="pk-empty">${DB.loaded ? '등록된 업체가 없습니다' : '업체 목록을 불러오는 중…'}</div>` : '');
+    dd.classList.remove('hidden');
+  };
+  const choose = name => {
+    inp.value = name; dd.classList.add('hidden'); hi = -1;
+    if (name !== picked) { picked = name; onPick && onPick(name); }
+  };
+  inp.addEventListener('focus', () => { hi = -1; render(); inp.select(); if (innerWidth < 1024) setTimeout(() => { const y = inp.getBoundingClientRect().top + scrollY - 120; scrollTo({ top:y, behavior:'smooth' }); }, 250); });
+  inp.addEventListener('input', () => { hi = -1; render(); picked = ''; opts.onInput && opts.onInput(); });
+  inp.addEventListener('keydown', e => {
+    if (dd.classList.contains('hidden')) return;
+    if (e.key === 'ArrowDown') { hi = Math.min(hi + 1, items.length - 1); render(); e.preventDefault(); dd.querySelector('.on')?.scrollIntoView({ block:'nearest' }); }
+    else if (e.key === 'ArrowUp') { hi = Math.max(hi - 1, 0); render(); e.preventDefault(); dd.querySelector('.on')?.scrollIntoView({ block:'nearest' }); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (hi >= 0 && items[hi]) choose(items[hi]); else if (items.length === 1) choose(items[0]); else choose(inp.value.trim()); inp.blur(); }
+    else if (e.key === 'Escape') dd.classList.add('hidden');
+  });
+  dd.addEventListener('mousedown', e => {
+    e.preventDefault();
+    const it = e.target.closest('.pk-it'); if (it) { choose(items[+it.dataset.i]); inp.blur(); return; }
+    if (e.target.closest('.pk-new')) { choose(inp.value.trim()); inp.blur(); }
+  });
+  inp.addEventListener('blur', () => setTimeout(() => {
+    dd.classList.add('hidden');
+    const v = inp.value.trim();
+    if (v && v !== picked) {   // 직접 타이핑 후 이동: 목록에 같은 이름(정규화)이 있으면 그 이름으로 맞춤
+      const m = DB.companies.find(c => normName(c) === normName(v));
+      choose(m || v);
+    }
+  }, 120));
+  clr.addEventListener('click', () => { inp.value = ''; picked = ''; opts.onInput && opts.onInput(); inp.focus(); });
+  inp._setPicked = v => { picked = v; };
 }
 
 // ══════════════════════════════════════
 // 내비게이션
 // ══════════════════════════════════════
 const NAV = [
-  { key:'home',      label:'홈',            dot:'var(--ink-2)' },
+  { key:'home',      label:'홈',            dot:'#94A3B8' },
   { sep:'평가 입력' },
   { key:'구매',      label:'구매팀',         dot:'var(--t1)' },
   { key:'품질인수',  label:'품질인수검사팀',  dot:'var(--t2)' },
   { key:'품질출하',  label:'품질출하팀',      dot:'var(--t3)' },
   { sep:'관리' },
-  { key:'dashboard', label:'종합 대시보드',   dot:'var(--accent)' },
-  { key:'biz',       label:'업체 기본정보',   dot:'var(--gC)' }
+  { key:'dashboard', label:'종합 대시보드',   dot:'#60A5FA' },
+  { key:'biz',       label:'업체 기본정보',   dot:'#FBBF24' }
 ];
 function renderNav() {
-  const html = (withSep) => NAV.map(n => n.sep
+  const html = withSep => NAV.map(n => n.sep
       ? (withSep ? `<div class="nav-label">${n.sep}</div>` : '')
-      : `<button class="nav-btn ${currentView===n.key?'active':''}" onclick="go('${n.key}')"><span class="nav-dot" style="background:${n.dot}"></span>${n.label}${hasDraft(n.key)?'<span class="ct">작성중</span>':''}</button>`
+      : `<button class="nav-btn ${currentView===n.key || (currentView==='detail'&&n.key==='dashboard')?'active':''}" onclick="go('${n.key}')"><span class="nav-dot" style="background:${n.dot}"></span>${n.label}${hasDraft(n.key)?'<span class="ct">작성중</span>':''}</button>`
   ).join('');
   $('sideNav').innerHTML = html(true);
   $('topNav').innerHTML  = html(false);
 }
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  $(id).classList.add('active');
-  window.scrollTo(0, 0);
+  $(id).classList.add('active'); window.scrollTo(0, 0);
 }
 function go(key) {
-  const url = $('globalScriptUrl').value.trim();
-  if (url && url !== SCRIPT_URL) { SCRIPT_URL = url; localStorage.setItem('evalScriptUrl', url); }
   currentView = key;
   $('submitBar').classList.add('hidden');
   if (key === 'home') showScreen('screen-home');
-  else if (key === 'dashboard') { showScreen('screen-dashboard'); if (getUrl().length >= 30) loadList(); }
-  else if (key === 'biz') { showScreen('screen-biz'); setTimeout(initBizCharts, 50); }
+  else if (key === 'dashboard') { showScreen('screen-dashboard'); renderStats(); filterList(); if (!DB.loaded) syncAll(); }
+  else if (key === 'biz') { showScreen('screen-biz'); setTimeout(initBizCharts, 30); }
   else if (key === 'detail') showScreen('screen-detail');
   else if (teamCfg[key]) {
     currentTeam = key; photoStore = {}; photoPending.clear();
@@ -854,40 +1024,6 @@ function go(key) {
     $('submitBar').classList.remove('hidden');
   }
   renderNav();
-}
-
-// ══════════════════════════════════════
-// 연결 설정
-// ══════════════════════════════════════
-function saveUrl() {
-  const v = $('globalScriptUrl').value.trim();
-  if (!v) return;
-  SCRIPT_URL = v; localStorage.setItem('evalScriptUrl', v);
-  toast('URL을 저장했습니다.');
-  testConnection(true);
-}
-function setConn(state, text) {
-  ['connSide','connTop','connHome'].forEach(id => {
-    const el = $(id); if (!el) return;
-    el.className = 'conn' + (state ? ' ' + state : '');
-    el.querySelector('span').textContent = id === 'connTop' ? (state === 'ok' ? '연결됨' : state === 'bad' ? '연결 실패' : '') : text;
-  });
-}
-async function testConnection(verbose) {
-  if (getUrl().length < 30) { setConn('', 'URL 미설정'); return; }
-  setConn('', '확인 중...');
-  try {
-    const r = await apiGet({ action:'ping' });
-    if (r.result === 'ok') { setConn('ok', '연결됨 · ' + (r.sheet || '시트')); if (verbose) toast('구글 시트와 연결되었습니다.'); loadCompanies(); }
-    else if (String(r.message || '').includes('action')) { setConn('ok', '연결됨 (스크립트 구버전)'); if (verbose) toast('연결은 되었지만 Apps Script가 구버전입니다. v12로 재배포해주세요.'); }
-    else { setConn('bad', '응답 오류'); if (verbose) toast('응답 오류: ' + (r.message || ''), true); }
-  } catch (e) { setConn('bad', '연결 실패'); if (verbose) toast('연결 실패: URL 또는 배포 권한(모든 사용자)을 확인해주세요.', true); }
-}
-async function loadCompanies() {
-  try {
-    const r = await apiGet({ action:'getCompanies' });
-    if (r.result === 'ok') $('companyList').innerHTML = (r.companies || []).map(c => `<option value="${esc(c)}">`).join('');
-  } catch (e) {}
 }
 
 // ══════════════════════════════════════
@@ -900,11 +1036,9 @@ function hasDraft(t) {
 }
 function saveDraft() {
   if (!currentTeam) return;
-  const my = allItems.filter(i => i.team === currentTeam);
   const scores = {}, comments = {};
-  my.forEach(i => {
-    const el = document.querySelector(`input[name="score_${i.id}"]:checked`);
-    if (el) scores[i.id] = +el.value;
+  allItems.filter(i => i.team === currentTeam).forEach(i => {
+    const el = document.querySelector(`input[name="score_${i.id}"]:checked`); if (el) scores[i.id] = +el.value;
     const cm = $('cm_' + i.id); if (cm && cm.value.trim()) comments[i.id] = cm.value;
   });
   const d = { company:$('companyName').value, evaluator:$('evaluatorName').value, date:$('evalDate').value, scores, comments, at:Date.now() };
@@ -912,60 +1046,52 @@ function saveDraft() {
   $('draftNote').textContent = '자동 임시저장됨';
 }
 function restoreDraft() {
-  let d = null;
-  try { d = JSON.parse(localStorage.getItem(draftKey(currentTeam)) || 'null'); } catch (e) {}
+  let d = null; try { d = JSON.parse(localStorage.getItem(draftKey(currentTeam)) || 'null'); } catch (e) {}
   if (!d) { $('draftNote').textContent = ''; return; }
-  $('companyName').value = d.company || '';
+  $('companyName').value = d.company || ''; $('companyName')._setPicked?.(d.company || '');
   $('evaluatorName').value = d.evaluator || '';
   if (d.date) $('evalDate').value = d.date;
-  Object.entries(d.scores || {}).forEach(([id, v]) => { const el = $(`sc_${id}_${v}`); if (el) el.checked = true; });
-  Object.entries(d.comments || {}).forEach(([id, v]) => { const el = $('cm_' + id); if (el) el.value = v; });
-  $('draftNote').textContent = '이전에 작성하던 내용을 불러왔습니다';
+  fillScores(d.scores, d.comments);
+  $('draftNote').textContent = '작성하던 내용을 불러왔습니다';
+}
+function fillScores(scores = {}, comments = {}) {
+  allItems.filter(i => i.team === currentTeam).forEach(i => {
+    document.querySelectorAll(`input[name="score_${i.id}"]`).forEach(r => r.checked = false);
+    const v = scores[i.id]; if (v) { const el = $(`sc_${i.id}_${v}`); if (el) el.checked = true; }
+    const cm = $('cm_' + i.id); if (cm) cm.value = comments[i.id] || '';
+  });
 }
 function clearDraft(silent) {
   if (!silent && !confirm('이 팀의 입력 내용을 모두 지울까요?')) return;
   localStorage.removeItem(draftKey(currentTeam));
   photoStore = {}; photoPending.clear();
-  buildEvalScreen();
-  renderNav();
+  buildEvalScreen(); renderNav();
 }
-
 function buildEvalScreen() {
-  const cfg = teamCfg[currentTeam];
-  const my  = allItems.filter(i => i.team === currentTeam);
-  const b = $('teamBadge');
-  b.textContent = cfg.emoji + ' ' + cfg.label;
-  b.style.background = cfg.soft; b.style.color = cfg.color;
+  const cfg = teamCfg[currentTeam], my = allItems.filter(i => i.team === currentTeam), b = $('teamBadge');
+  b.textContent = cfg.emoji + ' ' + cfg.label; b.style.background = cfg.soft; b.style.color = cfg.color;
   $('evalTitle').textContent = cfg.label + ' 평가 입력';
   $('evalSub').textContent = `${my.length}개 항목 · 만점 ${cfg.max}점 · 항목별 1~4점`;
   $('progressBar').style.background = cfg.color;
-  $('maxScore').textContent  = cfg.max;
+  $('maxScore').textContent = cfg.max;
   $('doneTotal').textContent = `/ ${my.length} 항목`;
-  $('btnTotal').textContent  = ` / ${my.length} 항목`;
-  $('companyName').value = ''; $('evaluatorName').value = '';
-  $('evalDate').valueAsDate = new Date();
-  buildChecklist();
-  restoreDraft();
-  refreshProgress();
+  $('btnTotal').textContent = ` / ${my.length} 항목`;
+  $('companyName').value = ''; $('companyName')._setPicked?.(''); $('evaluatorName').value = '';
+  $('evalDate').value = today();
+  buildChecklist(); restoreDraft(); refreshProgress(); showEvalInfo();
 }
-
 function buildChecklist() {
-  const cfg = teamCfg[currentTeam];
-  const cats = {};
+  const cfg = teamCfg[currentTeam], cats = {};
   allItems.filter(i => i.team === currentTeam).forEach(i => (cats[i.cat] = cats[i.cat] || []).push(i));
   $('checklistContainer').innerHTML = Object.entries(cats).map(([cat, items]) => `
     <div class="cat-block">
       <div class="cat-title"><h3 class="serif">${esc(cat)}</h3><span class="muted" style="font-size:12.5px">${items.length}개 항목</span></div>
       <div class="items">${items.map(item => `
         <div class="card item" id="wrap-${item.id}">
-          <div class="item-top">
-            <span class="item-id mono" style="background:${cfg.soft};color:${cfg.color}">${item.id}</span>
-            <h4>${esc(item.title)}</h4>
-          </div>
-          <details class="crit">
-            <summary>평가기준 보기</summary>
+          <div class="item-top"><span class="item-id mono" style="background:${cfg.soft};color:${cfg.color}">${item.id}</span><h4>${esc(item.title)}</h4></div>
+          <details class="crit"><summary>평가기준 보기</summary>
             <p>${esc(item.details)}</p>
-            <div style="border-top:1px solid var(--line);margin-top:8px;padding-top:8px">${item.criteria.split('|').map(c => `<p class="muted">${esc(c.trim())}</p>`).join('')}</div>
+            <div class="crit-grid">${item.criteria.split('|').map((c, k) => `<div><b style="color:${scoreColor[k+1]}">${k+1}점</b>${esc(c.replace(/^\s*\d점\s*:\s*/, '').trim())}</div>`).join('')}</div>
           </details>
           <div class="scores">${[1,2,3,4].map(v => `
             <input type="radio" name="score_${item.id}" id="sc_${item.id}_${v}" value="${v}" onchange="onScore('${item.id}')">
@@ -980,16 +1106,10 @@ function buildChecklist() {
       </div>
     </div>`).join('');
 }
-function onScore(id) {
-  $('wrap-' + id).classList.remove('missing');
-  refreshProgress(); saveDraft(); renderNav();
-}
-
+function onScore(id) { $('wrap-' + id).classList.remove('missing'); refreshProgress(); saveDraft(); renderNav(); }
 function refreshProgress() {
-  const cfg = teamCfg[currentTeam];
-  const my  = allItems.filter(i => i.team === currentTeam);
-  let done = 0, score = 0;
-  const catDone = {}, catTotal = {};
+  const cfg = teamCfg[currentTeam], my = allItems.filter(i => i.team === currentTeam);
+  let done = 0, score = 0; const catDone = {}, catTotal = {};
   my.forEach(item => {
     catTotal[item.cat] = (catTotal[item.cat] || 0) + 1;
     const el = document.querySelector(`input[name="score_${item.id}"]:checked`);
@@ -997,8 +1117,7 @@ function refreshProgress() {
     if (el) { done++; score += +el.value; catDone[item.cat] = (catDone[item.cat] || 0) + 1; }
   });
   $('progressBar').style.width = (my.length ? done / my.length * 100 : 0) + '%';
-  $('scoreDisplay').textContent = score;
-  $('doneCount').textContent = done;
+  $('scoreDisplay').textContent = score; $('doneCount').textContent = done;
   $('rateDisplay').textContent = done ? Math.round(score / cfg.max * 100) + '%' : '-';
   $('btnDone').textContent = done;
   $('catProgressArea').innerHTML = Object.entries(catTotal).map(([cat, total]) => {
@@ -1007,29 +1126,68 @@ function refreshProgress() {
       <div class="bar" style="margin-top:4px;height:4px"><i style="width:${d/total*100}%;background:${cfg.color}"></i></div></div>`;
   }).join('');
 }
+// 업체 선택 시: 진행 중인 평가와 같은 일자로 맞추고, 이미 제출한 팀이면 기존 점수 불러오기 안내
+function onEvalCompanyPick(name) {
+  const recs = recordsOf(name), r = recs[0];
+  if (r && r.status !== '완료' && $('evalDate').value !== r.date) {
+    $('evalDate').value = r.date;
+    toast(`${name}: ${r.date} 평가가 진행 중이라 평가일자를 맞췄습니다.`);
+  }
+  saveDraft(); showEvalInfo();
+  const sameDay = recs.find(x => x.date === $('evalDate').value);
+  const hasInput = !!document.querySelector('#checklistContainer input[type=radio]:checked');
+  if (sameDay?.submitted?.[currentTeam] && !hasInput) loadMyPrevious(true);
+}
+function showEvalInfo() {
+  const box = $('evalInfo'); if (!box || !currentTeam) return;
+  const name = $('companyName').value.trim();
+  if (!name) { box.innerHTML = ''; return; }
+  const recs = recordsOf(name), date = $('evalDate').value, r = recs.find(x => x.date === date);
+  const b = bizOf(name);
+  let h = '';
+  if (r) {
+    h += `<div class="info-line"><b>${esc(r.date)} 평가</b> ${r.status === '완료' ? `<span class="chip done">완료 · ${esc(r.grade)} ${esc(r.total)}점</span>` : '<span class="chip prog">진행중</span>'}</div>
+      <div class="team-dots">${TEAMS.map(t => `<span class="${r.submitted?.[t] ? 'on' : ''}" style="--c:${teamCfg[t].color}">${teamCfg[t].label} ${r.submitted?.[t] ? '✔ ' + (r.teamScores?.[t] ?? '') + '점' : '미제출'}</span>`).join('')}</div>`;
+    if (r.submitted?.[currentTeam]) h += `<button class="btn btn-sm" style="margin-top:8px" onclick="loadMyPrevious()">우리 팀 제출 점수 불러와 수정</button>`;
+  } else if (recs.length) {
+    h += `<div class="info-line muted">이 일자 평가 없음 · 최근 평가 ${esc(recs[0].date)} (${recs[0].status === '완료' ? esc(recs[0].grade) + ' ' + esc(recs[0].total) + '점' : '진행중'})</div>
+      <button class="btn btn-sm" style="margin-top:6px" onclick="$('evalDate').value='${esc(recs[0].date)}';saveDraft();showEvalInfo()">${esc(recs[0].date)} 평가에 합치기</button>`;
+  } else h += `<div class="info-line muted">처음 평가하는 업체입니다 (새 평가로 저장)</div>`;
+  if (b) h += `<div class="info-line muted" style="margin-top:6px">기본정보: ${esc(b['대표이사'] || '-')} · ${esc(b['ITEM현황'] || '-')} · ${esc(b['전화번호'] || '-')}</div>`;
+  box.innerHTML = h;
+}
+async function loadMyPrevious(auto) {
+  const name = $('companyName').value.trim(), date = $('evalDate').value;
+  if (!name || !requireUrl()) return;
+  if (!auto && document.querySelector('#checklistContainer input[type=radio]:checked') && !confirm('입력 중인 점수를 시트에 제출된 점수로 바꿀까요?')) return;
+  try {
+    const d = await getResultCached(name, date, true);
+    if (d.result !== 'ok') { toast('제출된 데이터를 찾지 못했습니다.', true); return; }
+    const mine = allItems.filter(i => i.team === currentTeam).map(i => i.id);
+    const sc = {}, cm = {}; mine.forEach(id => { if (d.scores?.[id]) sc[id] = d.scores[id]; if (d.comments?.[id]) cm[id] = d.comments[id]; });
+    fillScores(sc, cm);
+    if (d.evaluators?.[currentTeam] && !$('evaluatorName').value) $('evaluatorName').value = d.evaluators[currentTeam];
+    refreshProgress(); saveDraft(); renderNav();
+    toast(`${name} · ${teamCfg[currentTeam].label} 제출 점수를 불러왔습니다. 수정 후 다시 전송하면 덮어씁니다.`);
+  } catch (e) { toast('불러오기 실패: ' + e.message, true); }
+}
 
-// ── 사진 (최대 900px, JPEG 65%로 축소 후 전송)
+// 사진 (최대 900px, JPEG 65%)
 function handlePhoto(input, id) {
-  const file = input.files[0];
-  if (!file) return;
+  const file = input.files[0]; if (!file) return;
   const lbl = $('lbl_ph_' + id);
   $('ph_icon_' + id).textContent = '⏳'; $('txt_ph_' + id).textContent = '처리중';
   photoPending.add(id);
   const fail = () => { photoPending.delete(id); $('ph_icon_' + id).textContent = '⚠️'; $('txt_ph_' + id).textContent = '오류'; };
-  const reader = new FileReader();
-  reader.onerror = fail;
+  const reader = new FileReader(); reader.onerror = fail;
   reader.onload = e => {
-    const img = new Image();
-    img.onerror = fail;
+    const img = new Image(); img.onerror = fail;
     img.onload = () => {
-      const scale = img.width > 900 ? 900 / img.width : 1;
-      const cv = document.createElement('canvas');
+      const scale = img.width > 900 ? 900 / img.width : 1, cv = document.createElement('canvas');
       cv.width = img.width * scale; cv.height = img.height * scale;
       cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
       photoStore[id] = cv.toDataURL('image/jpeg', 0.65);
-      photoPending.delete(id);
-      lbl.classList.add('has');
-      lbl.innerHTML = `<img src="${photoStore[id]}" alt="">`;
+      photoPending.delete(id); lbl.classList.add('has'); lbl.innerHTML = `<img src="${photoStore[id]}" alt="">`;
     };
     img.src = e.target.result;
   };
@@ -1040,73 +1198,51 @@ async function waitForPhotos(timeoutMs = 8000) {
   while (photoPending.size && Date.now() - start < timeoutMs) await new Promise(r => setTimeout(r, 200));
   if (photoPending.size) { photoPending.forEach(id => delete photoStore[id]); photoPending.clear(); toast('일부 사진 처리가 늦어 사진 없이 전송합니다.', true); }
 }
-
 async function submitEval() {
-  const cfg = teamCfg[currentTeam];
-  const my = allItems.filter(i => i.team === currentTeam);
+  const cfg = teamCfg[currentTeam], my = allItems.filter(i => i.team === currentTeam);
   const missing = my.filter(i => !document.querySelector(`input[name="score_${i.id}"]:checked`));
   if (missing.length) {
     missing.forEach(i => $('wrap-' + i.id).classList.add('missing'));
     $('wrap-' + missing[0].id).scrollIntoView({ behavior:'smooth', block:'center' });
-    toast(`미평가 ${missing.length}개 항목이 있습니다: ${missing.map(i => i.id).join(', ')}`, true);
-    return;
+    toast(`미평가 ${missing.length}개 항목: ${missing.map(i => i.id).join(', ')}`, true); return;
   }
   const company = $('companyName').value.trim();
-  if (!company) { toast('업체명을 입력해주세요.', true); $('companyName').focus(); return; }
+  if (!company) { toast('업체명을 선택해주세요.', true); $('companyName').focus(); return; }
+  if (!$('evalDate').value) { toast('평가일자를 입력해주세요.', true); return; }
   if (!requireUrl()) return;
-
-  const btn = $('submitBtn');
-  btn.disabled = true;
+  const btn = $('submitBtn'); btn.disabled = true;
   if (photoPending.size) { btn.textContent = '사진 처리 중...'; await waitForPhotos(); }
-
   const scores = {}, comments = {};
-  my.forEach(i => {
-    scores[i.id] = +document.querySelector(`input[name="score_${i.id}"]:checked`).value;
-    comments[i.id] = ($('cm_' + i.id)?.value || '').trim();
-  });
+  my.forEach(i => { scores[i.id] = +document.querySelector(`input[name="score_${i.id}"]:checked`).value; comments[i.id] = ($('cm_' + i.id)?.value || '').trim(); });
   const teamScore = Object.values(scores).reduce((a, b) => a + b, 0);
-  const payload = {
-    action:'submit', team:currentTeam, teamLabel:cfg.label, companyName:company,
+  const payload = { action:'submit', team:currentTeam, teamLabel:cfg.label, companyName:company,
     evaluator:$('evaluatorName').value.trim() || '-', evalDate:$('evalDate').value,
-    teamScore, teamMax:cfg.max, scores, comments, photos:photoStore, itemsOrder:ITEMS_ORDER
-  };
+    teamScore, teamMax:cfg.max, scores, comments, photos:photoStore, itemsOrder:ITEMS_ORDER };
   btn.textContent = '전송 중...';
   try {
     const r = await apiPost(payload);
     if (r.result === 'success') {
+      if (r.record) { DB.list = DB.list.filter(d => !(d.company === r.record.company && d.date === r.record.date)); DB.list.unshift(r.record); }
+      if (!DB.companies.includes(company)) DB.companies.push(company);
+      delete resultCache[company + '_' + payload.evalDate];
+      saveBootCache();
       alert(`전송 완료\n\n팀: ${cfg.label}\n업체: ${company}\n획득: ${teamScore}점 / ${cfg.max}점\n사진: ${Object.keys(photoStore).length}장\n\n${r.message || ''}`);
       clearDraft(true);
-      loadCompanies();
+      if (!r.record) syncAll(true);
     } else toast('오류: ' + (r.message || '알 수 없는 오류'), true);
-  } catch (e) {
-    toast('전송 실패: ' + e.message + '\n입력 내용은 임시저장되어 있습니다.', true);
-  } finally {
-    btn.textContent = '구글 시트로 전송'; btn.disabled = false;
-  }
+  } catch (e) { toast('전송 실패: ' + e.message + '\n입력 내용은 임시저장되어 있습니다.', true); }
+  finally { btn.textContent = '구글 시트로 전송'; btn.disabled = false; }
 }
 
 // ══════════════════════════════════════
-// 대시보드
+// 대시보드 (캐시 즉시 표시 → 백그라운드 갱신)
 // ══════════════════════════════════════
-async function loadList() {
-  if (!requireUrl()) return;
-  $('dashLoading').classList.remove('hidden');
-  $('emptyState').classList.add('hidden');
-  $('summaryTableWrap').style.opacity = '.4';
-  try {
-    const r = await apiGet({ action:'getList' });
-    if (r.result === 'ok') { listData = (r.list || []).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d.date)); renderStats(); filterList(); }
-    else toast('목록 조회 실패: ' + (r.message || ''), true);
-  } catch (e) { toast('조회 실패: ' + e.message, true); }
-  finally { $('dashLoading').classList.add('hidden'); $('summaryTableWrap').style.opacity = '1'; }
-}
+function loadList() { syncAll(true); }
 function getCheckedMap() { try { return JSON.parse(localStorage.getItem('evalChecked') || '{}'); } catch (e) { return {}; } }
 function saveCheckedMap(m) { localStorage.setItem('evalChecked', JSON.stringify(m)); }
 const rowKey = d => d.company + '_' + d.date;
-
 function renderStats() {
-  const cm = getCheckedMap();
-  const doneList = listData.filter(d => d.status === '완료');
+  const cm = getCheckedMap(), listData = DB.list, doneList = listData.filter(d => d.status === '완료');
   $('statTotal').textContent = listData.length;
   $('statDone').textContent = doneList.length;
   $('statProg').textContent = listData.length - doneList.length;
@@ -1117,38 +1253,36 @@ function renderStats() {
   const n = doneList.length || 1;
   $('gradeDist').innerHTML = Object.entries(cnt).map(([L, c]) => c ? `<span style="width:${c/n*100}%;background:var(--g${L})" title="${L}등급 ${c}개"></span>` : '').join('');
   $('gradeDistLegend').innerHTML = Object.entries(cnt).map(([L, c]) =>
-    `<span style="display:flex;align-items:center;gap:6px"><span class="grade g${L}" style="width:22px;height:22px;font-size:12px">${L}</span><b class="mono">${c}</b><span class="muted">${gradeShort[L]}</span></span>`).join('');
+    `<button class="lg-btn ${gradeFilter===L?'on':''}" onclick="setGradeFilter('${L}')"><span class="grade g${L}" style="width:22px;height:22px;font-size:12px">${L}</span><b class="mono">${c}</b><span class="muted">${gradeShort[L]}</span></button>`).join('');
 }
-function setTab(tab) {
-  currentTab = tab;
-  ['all','done','prog'].forEach(t => $('tab-' + t).classList.toggle('active', t === tab));
-  filterList();
-}
-function toggleCheckedView() {
-  hideChecked = !hideChecked;
-  $('checkedViewBtn').textContent = hideChecked ? '확인완료 보기' : '확인완료 숨기기';
-  filterList();
-}
+let gradeFilter = '', sortKey = 'date';
+function setGradeFilter(L) { gradeFilter = gradeFilter === L ? '' : L; renderStats(); filterList(); }
+function setSort(k) { sortKey = k; filterList(); }
+function setTab(tab) { currentTab = tab; ['all','done','prog'].forEach(t => $('tab-' + t).classList.toggle('active', t === tab)); filterList(); }
+function toggleCheckedView() { hideChecked = !hideChecked; $('checkedViewBtn').textContent = hideChecked ? '확인완료 보기' : '확인완료 숨기기'; filterList(); }
 function filterList() {
-  const kw = ($('searchInput').value || '').trim().toLowerCase();
-  const cm = getCheckedMap();
-  viewRows = listData.filter(d =>
+  const kw = normName($('searchInput').value), cm = getCheckedMap();
+  viewRows = DB.list.filter(d =>
     (currentTab === 'all' || (currentTab === 'done') === (d.status === '완료')) &&
-    (!kw || d.company.toLowerCase().includes(kw)) &&
+    (!kw || normName(d.company).includes(kw)) &&
+    (!gradeFilter || (d.status === '완료' && gradeLetter(d.grade) === gradeFilter)) &&
     (!hideChecked || !cm[rowKey(d)]));
+  const sorters = { date:(a,b) => b.date.localeCompare(a.date) || a.company.localeCompare(b.company,'ko'),
+    total:(a,b) => (b.status==='완료') - (a.status==='완료') || b.total - a.total,
+    name:(a,b) => a.company.localeCompare(b.company,'ko') };
+  viewRows.sort(sorters[sortKey]);
+  document.querySelectorAll('[data-sort]').forEach(th => th.classList.toggle('sorted', th.dataset.sort === sortKey));
   $('summaryCount').textContent = viewRows.length + '건';
   const empty = $('emptyState');
   if (!viewRows.length) {
     $('summaryTableBody').innerHTML = '';
-    empty.textContent = listData.length ? '조건에 맞는 업체가 없습니다' : '표시할 데이터가 없습니다';
-    empty.classList.remove('hidden');
-    return;
+    empty.textContent = DB.loaded ? (DB.list.length ? '조건에 맞는 업체가 없습니다' : '표시할 데이터가 없습니다') : '불러오는 중…';
+    empty.classList.remove('hidden'); return;
   }
   empty.classList.add('hidden');
   const teamCell = (d, t) => {
     const sub = d.submitted?.[t], v = d.teamScores?.[t] || 0, m = teamCfg[t].max;
-    return sub ? `<span class="ts"><span class="mono"><b>${v}</b><span class="faint">/${m}</span></span><span class="bar"><i style="width:${v/m*100}%;background:${teamCfg[t].color}"></i></span></span>`
-               : '<span class="chip off">미제출</span>';
+    return sub ? `<span class="ts"><span class="mono"><b>${v}</b><span class="faint">/${m}</span></span><span class="bar"><i style="width:${v/m*100}%;background:${teamCfg[t].color}"></i></span></span>` : '<span class="chip off">미제출</span>';
   };
   $('summaryTableBody').innerHTML = viewRows.map((d, i) => {
     const done = d.status === '완료', chk = !!cm[rowKey(d)];
@@ -1162,19 +1296,25 @@ function filterList() {
       <td>${teamCell(d,'구매')}</td><td>${teamCell(d,'품질인수')}</td><td>${teamCell(d,'품질출하')}</td>
       <td class="muted" style="font-size:12px">${ev}</td>
       <td class="muted">${d.photoCount ? d.photoCount + '장' : '-'}</td>
-      <td><button class="btn btn-sm" data-act="check" data-i="${i}" style="${chk ? 'background:var(--t3-soft);color:var(--t3);border-color:transparent' : ''}">${chk ? '✔ 확인' : '확인'}</button></td>
+      <td><button class="btn btn-sm ${chk ? 'btn-chk' : ''}" data-act="check" data-i="${i}">${chk ? '✔ 확인' : '확인'}</button></td>
       <td><button class="btn btn-sm" data-act="status" data-i="${i}">${done ? '진행중으로' : '완료 처리'}</button></td>
       <td><button class="btn btn-sm btn-dark" data-act="detail" data-i="${i}">상세</button></td>
     </tr>`;
   }).join('');
 }
-$('summaryTableBody').addEventListener('click', e => {
-  const el = e.target.closest('[data-act]'); if (!el) return;
-  const d = viewRows[+el.dataset.i]; if (!d) return;
-  if (el.dataset.act === 'detail') openDetail(d.company, d.date);
-  if (el.dataset.act === 'check') { const m = getCheckedMap(); m[rowKey(d)] = !m[rowKey(d)]; saveCheckedMap(m); renderStats(); filterList(); }
-  if (el.dataset.act === 'status') toggleStatus(d);
-});
+function downloadListCsv() {
+  if (!DB.list.length) { toast('내려받을 데이터가 없습니다.', true); return; }
+  const cols = ['평가일자','업체명','상태','등급','총점','구매','품질인수','품질출하','구매평가자','품질인수평가자','품질출하평가자'];
+  const cell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const rows = viewRows.map(d => [d.date, d.company, d.status, d.status === '완료' ? d.grade : '-', d.status === '완료' ? d.total : '',
+    ...TEAMS.map(t => d.submitted?.[t] ? d.teamScores?.[t] : ''), ...TEAMS.map(t => d.evaluators?.[t] || '')]);
+  dlCsv([cols, ...rows].map(r => r.map(cell).join(',')).join('\r\n'), '종합평가_' + today() + '.csv');
+}
+function dlCsv(text, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + text], { type:'text/csv;charset=utf-8' })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 async function toggleStatus(d) {
   if (!requireUrl()) return;
   const ns = d.status === '완료' ? '진행중' : '완료';
@@ -1183,7 +1323,7 @@ async function toggleStatus(d) {
     const r = await apiPost({ action:'updateStatus', company:d.company, evalDate:d.date, status:ns });
     if (r.result === 'success') {
       d.status = ns; d.grade = ns === '완료' ? gradeInfo(+d.total)[1] : '-';
-      renderStats(); filterList(); toast(`${d.company}: ${ns}(으)로 변경했습니다.`);
+      saveBootCache(); renderStats(); filterList(); toast(`${d.company}: ${ns}(으)로 변경했습니다.`);
     } else toast('상태 변경 실패: ' + (r.message || ''), true);
   } catch (e) { toast('오류: ' + e.message, true); }
 }
@@ -1191,41 +1331,45 @@ async function toggleStatus(d) {
 // ══════════════════════════════════════
 // 업체 상세
 // ══════════════════════════════════════
+async function getResultCached(company, date, force) {
+  const k = company + '_' + date;
+  if (!force && resultCache[k]) return resultCache[k];
+  const d = await apiGet({ action:'getResult', company, date });
+  if (d.result === 'ok') resultCache[k] = d;
+  return d;
+}
 async function openDetail(company, date) {
   go('detail');
-  $('detailTitle').textContent = company;
-  $('detailSubtitle').textContent = date + ' 평가';
-  $('allItemsTable').innerHTML = '<div class="empty"><div class="spinner"></div>불러오는 중...</div>';
-  try { renderDetail(await apiGet({ action:'getResult', company, date }), company); }
+  $('detailTitle').textContent = company; $('detailSubtitle').textContent = date + ' 평가';
+  const b = bizOf(company);
+  $('detailBiz').innerHTML = b ? [['대표', b['대표이사']], ['ITEM', b['ITEM현황']], ['전화', b['전화번호']], ['주소', b['주소_본사']]]
+    .filter(x => x[1]).map(x => `<span><small class="muted">${x[0]}</small> ${esc(x[1])}</span>`).join('') : '';
+  const k = company + '_' + date;
+  if (resultCache[k]) renderDetail(resultCache[k]);
+  else $('allItemsTable').innerHTML = '<div class="empty"><div class="spinner"></div>불러오는 중...</div>';
+  try { const d = await getResultCached(company, date, true); if ($('detailTitle').textContent === company) renderDetail(d); }
   catch (e) { toast('상세 조회 실패: ' + e.message, true); }
 }
-function renderDetail(data, company) {
+function renderDetail(data) {
   if (!data || data.result !== 'ok') { toast('데이터를 불러올 수 없습니다.', true); go('dashboard'); return; }
   const scores = data.scores || {}, comments = data.comments || {}, photos = data.photos || {};
   const teamSc = data.teamScores || {}, submitted = data.submitted || {};
-  const total = +data.totalScore || 0;
-  const allOk = TEAMS.every(t => submitted[t]) || data.status === '완료';
-  const g = gradeInfo(total);
+  const total = +data.totalScore || 0, allOk = TEAMS.every(t => submitted[t]) || data.status === '완료', g = gradeInfo(total);
   $('rTotal').textContent = total;
-  $('rGrade').textContent = allOk ? g[1] : '평가 중';
-  $('rGrade').style.color = allOk ? g[3] : 'var(--faint)';
+  $('rGrade').textContent = allOk ? g[1] : '평가 중'; $('rGrade').style.color = allOk ? g[3] : 'var(--faint)';
   $('rGradeDesc').textContent = allOk ? g[2] : '3개 팀 모두 제출 후 최종 등급이 확정됩니다';
-
   TEAMS.forEach(t => {
     const cfg = teamCfg[t], s = teamSc[t] || 0, sub = submitted[t], ev = data.evaluators?.[t] || '';
     $('gauge' + t).innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
         <span><b>${cfg.emoji} ${cfg.label}</b> <span class="muted" style="font-size:12px">${esc(ev)}</span></span>
         <span class="mono" style="font-weight:700;color:${sub ? cfg.color : 'var(--faint)'}">${sub ? `${s} / ${cfg.max}점 · ${Math.round(s/cfg.max*100)}%` : '미제출'}</span>
-      </div>
-      <div class="bar" style="height:8px"><i style="width:${sub ? s/cfg.max*100 : 0}%;background:${cfg.color}"></i></div>`;
+      </div><div class="bar" style="height:8px"><i style="width:${sub ? s/cfg.max*100 : 0}%;background:${cfg.color}"></i></div>`;
   });
   buildCharts(scores, teamSc, submitted);
-
   $('allItemsTable').innerHTML = TEAMS.map(t => {
     const cfg = teamCfg[t], sub = submitted[t];
-    return `<div style="padding:10px 18px;background:var(--surface-2);border-bottom:1px solid var(--line);display:flex;justify-content:space-between">
-        <b style="color:${cfg.color}">${cfg.emoji} ${cfg.label}</b>
+    return `<div class="res-team"><b style="color:${cfg.color}">${cfg.emoji} ${cfg.label}</b>
         <span class="mono" style="font-weight:700">${sub ? `${teamSc[t]} / ${cfg.max}점` : '<span class="faint">미제출</span>'}</span></div>` +
       allItems.filter(i => i.team === t).map(item => {
         const s = scores[item.id], cm = comments[item.id], ph = photos[item.id];
@@ -1244,131 +1388,110 @@ function renderDetail(data, company) {
 }
 function buildCharts(scores, teamSc, submitted) {
   const areas = [
-    { label:'경영일반·현장', cats:['경영일반','현장관리'] },
-    { label:'외주관리',      cats:['외주관리'] },
-    { label:'공정관리',      cats:['공정관리'] },
-    { label:'물류관리',      cats:['물류관리'] },
-    { label:'검사·시험',     cats:['검사·시험','검사·시험·개선'] }
+    { label:'경영일반·현장', cats:['경영일반','현장관리'] }, { label:'외주관리', cats:['외주관리'] },
+    { label:'공정관리', cats:['공정관리'] }, { label:'물류관리', cats:['물류관리'] },
+    { label:'검사·시험', cats:['검사·시험','검사·시험·개선'] }
   ];
-  // 영역별 항목 수가 달라 만점 대비 % 로 표시
-  const pct = areas.map(a => {
-    const its = allItems.filter(i => a.cats.includes(i.cat));
-    const got = its.reduce((s, i) => s + (scores[i.id] || 0), 0);
-    return its.length ? Math.round(got / (its.length * 4) * 100) : 0;
-  });
-  Chart.defaults.font.family = "'Pretendard','Noto Sans KR',sans-serif";
-  Chart.defaults.color = '#73726C';
+  const pct = areas.map(a => { const its = allItems.filter(i => a.cats.includes(i.cat)); const got = its.reduce((s, i) => s + (scores[i.id] || 0), 0); return its.length ? Math.round(got / (its.length * 4) * 100) : 0; });
+  if (!window.Chart) return;
+  Chart.defaults.font.family = "'Pretendard','Noto Sans KR',sans-serif"; Chart.defaults.color = '#64748B';
   if (radarInst) radarInst.destroy();
-  radarInst = new Chart($('radarChart'), {
-    type:'radar',
+  radarInst = new Chart($('radarChart'), { type:'radar',
     data:{ labels:areas.map(a => a.label), datasets:[{ data:pct, backgroundColor:'rgba(37,99,235,.12)', borderColor:'#2563EB', pointBackgroundColor:'#2563EB', borderWidth:2, pointRadius:4 }] },
     options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:c => c.raw + '%' } } },
-      scales:{ r:{ min:0, max:100, ticks:{ stepSize:25, display:false }, pointLabels:{ font:{ size:12, weight:'600' }, color:'#3D3929' }, grid:{ color:'#E8E6DC' }, angleLines:{ color:'#E8E6DC' } } } }
-  });
+      scales:{ r:{ min:0, max:100, ticks:{ stepSize:25, display:false }, pointLabels:{ font:{ size:12, weight:'600' }, color:'#334155' }, grid:{ color:'#E2E8F0' }, angleLines:{ color:'#E2E8F0' } } } } });
   if (barInst) barInst.destroy();
-  barInst = new Chart($('barChart'), {
-    type:'bar',
-    data:{ labels:TEAMS.map(t => teamCfg[t].label),
-      datasets:[{ data:TEAMS.map(t => submitted[t] ? Math.round((teamSc[t] || 0) / teamCfg[t].max * 100) : 0),
-        backgroundColor:TEAMS.map(t => teamCfg[t].hex), borderRadius:8, maxBarThickness:64 }] },
+  barInst = new Chart($('barChart'), { type:'bar',
+    data:{ labels:TEAMS.map(t => teamCfg[t].label), datasets:[{ data:TEAMS.map(t => submitted[t] ? Math.round((teamSc[t] || 0) / teamCfg[t].max * 100) : 0), backgroundColor:TEAMS.map(t => teamCfg[t].hex), borderRadius:8, maxBarThickness:64 }] },
     options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:c => c.raw + '%' } } },
-      scales:{ y:{ min:0, max:100, ticks:{ callback:v => v + '%' }, grid:{ color:'#F0EEE6' } }, x:{ grid:{ display:false } } } }
-  });
+      scales:{ y:{ min:0, max:100, ticks:{ callback:v => v + '%' }, grid:{ color:'#EEF2F6' } }, x:{ grid:{ display:false } } } } });
 }
 
 // ══════════════════════════════════════
-// 업체 기본정보
+// 업체 기본정보 (선택 즉시 채움 · 같은 업체는 덮어쓰기 저장)
 // ══════════════════════════════════════
-let bizChartInst = { 인원:null, 부채:null, 매출:null };
+let bizChartInst = { 인원:null, 부채:null, 매출:null }, bizDirty = false;
 function getBizYears() { const y = id => parseInt($(id)?.value) || 0; return [y('biz_year1'), y('biz_year2'), y('biz_year3')]; }
 function yearLabel(y) { return y > 0 ? String(y).slice(2) + '년' : '-'; }
 function onYearChange() {
   const [y1, y2, y3] = getBizYears();
   $('biz_chart_years_label').textContent = `${y1} · ${y2} · ${y3}`;
-  $('biz_sum_label_매출').textContent = `최근 매출 (${y3})`;
-  $('biz_sum_label_부채').textContent = `부채비율 (${y3})`;
+  $('biz_sum_label_매출').textContent = `최근 매출 (${y3})`; $('biz_sum_label_부채').textContent = `부채비율 (${y3})`;
   initBizCharts();
 }
 function initBizCharts() {
-  const YEARS = getBizYears().map(yearLabel);
-  const vals = key => [1,2,3].map(n => parseFloat($(`biz_${key}_y${n}`)?.value) || 0);
+  if (!window.Chart) return;
+  const YEARS = getBizYears().map(yearLabel), vals = key => [1,2,3].map(n => parseFloat($(`biz_${key}_y${n}`)?.value) || 0);
   const make = (key, type, color, suffix) => {
     if (bizChartInst[key]) bizChartInst[key].destroy();
-    bizChartInst[key] = new Chart($('bizChart_' + key), {
-      type, data:{ labels:YEARS, datasets:[{ data:vals(key), backgroundColor:type === 'bar' ? color + 'CC' : color + '22', borderColor:color,
+    bizChartInst[key] = new Chart($('bizChart_' + key), { type, data:{ labels:YEARS, datasets:[{ data:vals(key), backgroundColor:type === 'bar' ? color + 'CC' : color + '22', borderColor:color,
         borderWidth:2, borderRadius:6, maxBarThickness:46, fill:type === 'line', tension:.35, pointRadius:5, pointBackgroundColor:'#fff', pointBorderColor:color }] },
-      options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false} },
-        scales:{ y:{ beginAtZero:type === 'bar', grid:{ color:'#F0EEE6' }, ticks:{ callback:v => v + suffix } }, x:{ grid:{ display:false } } } }
-    });
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false} }, scales:{ y:{ beginAtZero:type === 'bar', grid:{ color:'#EEF2F6' }, ticks:{ callback:v => v + suffix } }, x:{ grid:{ display:false } } } } });
   };
-  make('인원', 'bar', '#3B6E8F', '');
-  make('매출', 'bar', '#4F7A55', '');
-  make('부채', 'line', '#2563EB', '%');
+  make('인원', 'bar', '#3B6E8F', ''); make('매출', 'bar', '#4F7A55', ''); make('부채', 'line', '#2563EB', '%');
   updateBizSummaryCards();
 }
 function updateBizCharts() {
   const YEARS = getBizYears().map(yearLabel);
-  ['인원','부채','매출'].forEach(key => {
-    const ch = bizChartInst[key]; if (!ch) return;
-    ch.data.labels = YEARS;
-    ch.data.datasets[0].data = [1,2,3].map(n => parseFloat($(`biz_${key}_y${n}`)?.value) || 0);
-    ch.update();
-  });
+  ['인원','부채','매출'].forEach(key => { const ch = bizChartInst[key]; if (!ch) return; ch.data.labels = YEARS; ch.data.datasets[0].data = [1,2,3].map(n => parseFloat($(`biz_${key}_y${n}`)?.value) || 0); ch.update(); });
   updateBizSummaryCards();
 }
 function updateBizSummaryCards() {
-  const v = id => $('biz_' + id)?.value || '';
-  const n = id => parseFloat($('biz_' + id)?.value) || 0;
+  const v = id => $('biz_' + id)?.value || '', n = id => parseFloat($('biz_' + id)?.value) || 0;
   const set = (id, val) => { const el = $('biz_sum_' + id); if (el) el.textContent = val || '—'; };
   $('biz_preview_name').textContent = v('업체명') || '—';
-  set('인원', v('총인원') ? v('총인원') + ' 명' : '');
-  set('품질', v('품질인원') ? v('품질인원') + ' 명' : '');
-  set('매출', n('매출_y3') ? n('매출_y3') + ' 억' : '');
-  set('부채', n('부채_y3') ? n('부채_y3') + ' %' : '');
-  set('신용', v('신용등급'));
+  set('인원', v('총인원') ? v('총인원') + ' 명' : ''); set('품질', v('품질인원') ? v('품질인원') + ' 명' : '');
+  set('매출', n('매출_y3') ? n('매출_y3') + ' 억' : ''); set('부채', n('부채_y3') ? n('부채_y3') + ' %' : ''); set('신용', v('신용등급'));
+  const name = v('업체명').trim(), st = $('bizState');
+  if (st) st.innerHTML = !name ? '' : bizOf(name) ? `<span class="chip done">등록 업체 · 저장 시 기존 정보 수정</span>` : `<span class="chip prog">신규 업체 · 저장 시 새로 등록</span>`;
 }
 const BIZ_FIELDS = ['업체명','대표이사','업종','주소_본사','주소_공장','전화번호','FAX','신용등급','ITEM현황',
   '총인원','관리직','생산직','품질인원','평균근속연수','이직률_전년도','이직률_당해','비고',
   '인원_y1','인원_y2','인원_y3','매출_y1','매출_y2','매출_y3','부채_y1','부채_y2','부채_y3'];
+function clearBizForm(keepName) {
+  BIZ_FIELDS.forEach(id => { if (keepName && id === '업체명') return; const el = $('biz_' + id); if (el) el.value = ''; });
+  const y = new Date().getFullYear();
+  $('biz_year1').value = y - 3; $('biz_year2').value = y - 2; $('biz_year3').value = y - 1;
+  $('biz_노조_no').checked = true; $('biz_교대조').value = '1 Shifts';
+}
 function resetBizForm() {
   if (!confirm('입력된 내용을 모두 초기화할까요?')) return;
-  BIZ_FIELDS.forEach(id => { const el = $('biz_' + id); if (el) el.value = ''; });
-  $('biz_year1').value = 2022; $('biz_year2').value = 2023; $('biz_year3').value = 2024;
-  $('biz_노조_no').checked = true; $('biz_교대조').value = '1 Shifts';
-  onYearChange();
+  clearBizForm(); $('biz_업체명')._setPicked?.(''); bizDirty = false; onYearChange();
 }
 function getBizFormData() {
   const v = id => $('biz_' + id)?.value?.trim() || '';
   const n = id => { const x = parseFloat($('biz_' + id)?.value); return isNaN(x) ? '' : x; };
   const [y1, y2, y3] = getBizYears();
-  return {
-    action:'saveBizInfo', company:v('업체명'),
+  return { action:'saveBizInfo', company:v('업체명'),
     업체명:v('업체명'), 대표이사:v('대표이사'), 업종:v('업종'), 주소_본사:v('주소_본사'), 주소_공장:v('주소_공장'),
     전화번호:v('전화번호'), FAX:v('FAX'), 신용등급:v('신용등급'), ITEM현황:v('ITEM현황'),
     총인원:n('총인원'), 관리직:n('관리직'), 생산직:n('생산직'), 품질인원:n('품질인원'), 평균근속연수:n('평균근속연수'),
     이직률_전년도:n('이직률_전년도'), 이직률_당해:n('이직률_당해'),
     노조유무:document.querySelector('input[name="biz_노조"]:checked')?.value || 'No', 교대조:v('교대조'),
-    year1:y1, year2:y2, year3:y3, 연도1:y1, 연도2:y2, 연도3:y3,
-    // 시트 열(매출_y1 등)과 연도 키(매출_2024 등) 모두 전송
+    year1:y1, year2:y2, year3:y3,
     매출_y1:n('매출_y1'), 매출_y2:n('매출_y2'), 매출_y3:n('매출_y3'),
     부채비율_y1:n('부채_y1'), 부채비율_y2:n('부채_y2'), 부채비율_y3:n('부채_y3'),
-    인원_y1:n('인원_y1'), 인원_y2:n('인원_y2'), 인원_y3:n('인원_y3'),
-    [`매출_${y1}`]:n('매출_y1'), [`매출_${y2}`]:n('매출_y2'), [`매출_${y3}`]:n('매출_y3'),
-    [`부채비율_${y1}`]:n('부채_y1'), [`부채비율_${y2}`]:n('부채_y2'), [`부채비율_${y3}`]:n('부채_y3'),
-    [`인원_${y1}`]:n('인원_y1'), [`인원_${y2}`]:n('인원_y2'), [`인원_${y3}`]:n('인원_y3'),
-    비고:v('비고')
-  };
+    인원_y1:n('인원_y1'), 인원_y2:n('인원_y2'), 인원_y3:n('인원_y3'), 비고:v('비고') };
 }
 function fillBizForm(d) {
-  const set = (id, val) => { const el = $('biz_' + id); if (el) el.value = (val ?? '') === null ? '' : (val ?? ''); };
-  ['업체명','대표이사','업종','주소_본사','주소_공장','전화번호','FAX','신용등급','ITEM현황','총인원','관리직','생산직',
-   '품질인원','평균근속연수','이직률_전년도','이직률_당해','교대조','비고'].forEach(k => set(k, d[k]));
-  if (d.year1) { set('year1', d.year1); set('year2', d.year2); set('year3', d.year3); }
-  const ys = getBizYears();
-  const pick = (k, n) => d[`${k}_y${n}`] !== '' && d[`${k}_y${n}`] != null ? d[`${k}_y${n}`] : (d[`${k}_${ys[n-1]}`] ?? '');
-  [1,2,3].forEach(n => { set('매출_y' + n, pick('매출', n)); set('부채_y' + n, pick('부채비율', n)); set('인원_y' + n, pick('인원', n)); });
+  const set = (id, val) => { const el = $('biz_' + id); if (el) el.value = val ?? ''; };
+  clearBizForm(true);
+  ['대표이사','업종','주소_본사','주소_공장','전화번호','FAX','신용등급','ITEM현황','총인원','관리직','생산직',
+   '품질인원','평균근속연수','이직률_전년도','이직률_당해','비고'].forEach(k => set(k, d[k]));
+  if (d['교대조']) set('교대조', d['교대조']);
+  const yr = v => { const x = parseInt(v); return x >= 1990 && x <= 2100 ? x : ''; };
+  if (yr(d.year1)) { set('year1', yr(d.year1)); set('year2', yr(d.year2)); set('year3', yr(d.year3)); }
+  [1,2,3].forEach(n => { set('매출_y' + n, d['매출_y' + n]); set('부채_y' + n, d['부채비율_y' + n]); set('인원_y' + n, d['인원_y' + n]); });
   (d['노조유무'] === 'Yes' ? $('biz_노조_yes') : $('biz_노조_no')).checked = true;
-  onYearChange();
+  bizDirty = false; onYearChange();
+}
+function onBizPick(name) {
+  const b = bizOf(name);
+  if (bizDirty && !confirm('입력 중인 내용이 있습니다. 다른 업체로 바꿀까요?')) return;
+  $('biz_업체명').value = name; $('biz_업체명')._setPicked?.(name);
+  if (b) { fillBizForm(b); $('biz_업체명').value = b['업체명']; toast(`${b['업체명']} 기본정보를 불러왔습니다.`); }
+  else { clearBizForm(true); onYearChange(); }
+  updateBizSummaryCards();
 }
 async function saveBizInfo() {
   const payload = getBizFormData();
@@ -1377,116 +1500,80 @@ async function saveBizInfo() {
   const btn = $('bizSaveBtn'); btn.textContent = '저장 중...'; btn.disabled = true;
   try {
     const r = await apiPost(payload);
-    if (r.result === 'success') { toast(`${payload.company} 기본정보를 저장했습니다.`); updateBizCharts(); loadCompanies(); }
-    else toast('저장 실패: ' + (r.message || ''), true);
+    if (r.result === 'success') {
+      const prev = bizOf(payload.company), obj = {};
+      Object.keys(payload).forEach(k => { if (k !== 'action' && k !== 'company') obj[k] = payload[k]; });
+      obj['업체명'] = prev ? prev['업체명'] : payload.company; obj['저장일시'] = new Date().toLocaleString('sv').slice(0,16);
+      DB.biz[normName(payload.company)] = obj;
+      if (!DB.companies.some(c => normName(c) === normName(payload.company))) DB.companies.push(payload.company);
+      saveBootCache(); bizDirty = false; updateBizSummaryCards();
+      if ($('bizAllCard').style.display !== 'none') renderBizAll();
+      toast(`${payload.company} 기본정보를 저장했습니다.`);
+    } else toast('저장 실패: ' + (r.message || ''), true);
   } catch (e) { toast('오류: ' + e.message, true); }
   finally { btn.textContent = '시트에 저장'; btn.disabled = false; }
 }
-// ── 전체 업체 기본정보 ──
-let BIZ_ALL = [], BIZ_VIEW = [];
-async function fetchBizAll() {
-  // 1순위: Apps Script getAllBizInfo (업체기본정보 시트 전체)
-  try {
-    const r = await apiGet({ action:'getAllBizInfo' });
-    if (r.result === 'ok' && Array.isArray(r.items)) return r.items;
-  } catch (e) {}
-  // 대체: 업체 목록으로 한 곳씩 조회 (getAllBizInfo 미배포 시)
-  const c = await apiGet({ action:'getCompanies' });
-  const names = (c.companies || []);
-  const res = await Promise.all(names.map(n => apiGet({ action:'getBizInfo', company:n }).catch(() => null)));
-  return res.filter(r => r && r.result === 'ok');
-}
-async function openBizAll(force) {
-  if (!requireUrl()) return;
-  $('bizAllCard').style.display = '';
-  if (BIZ_ALL.length && !force) { renderBizAll(); return; }
-  $('bizAllLoading').classList.remove('hidden'); $('bizAllBody').innerHTML = '';
-  try {
-    BIZ_ALL = (await fetchBizAll()).filter(d => String(d['업체명'] || '').trim());
-    BIZ_ALL.sort((a, b) => String(a['업체명']).localeCompare(String(b['업체명']), 'ko'));
-    renderBizAll();
-    const dl = $('companyList'); const have = new Set([...dl.options].map(o => o.value));
-    BIZ_ALL.forEach(d => { if (!have.has(d['업체명'])) dl.insertAdjacentHTML('beforeend', `<option value="${esc(d['업체명'])}">`); });
-  } catch (e) { toast('전체 불러오기 실패: ' + e.message, true); }
-  finally { $('bizAllLoading').classList.add('hidden'); }
+let BIZ_VIEW = [];
+function openBizAll() {
+  const c = $('bizAllCard'); const show = c.style.display === 'none';
+  c.style.display = show ? '' : 'none';
+  $('bizAllToggle').textContent = show ? '전체 업체 닫기' : '전체 업체 보기';
+  if (show) renderBizAll();
 }
 function renderBizAll() {
-  const q = ($('bizAllSearch').value || '').trim().toLowerCase();
-  const rows = BIZ_ALL.filter(d => !q || ['업체명','ITEM현황','대표이사','업종'].some(k => String(d[k] || '').toLowerCase().includes(q)));
-  BIZ_VIEW = rows;
-  $('bizAllCount').textContent = rows.length + '개사';
-  $('bizAllBody').innerHTML = rows.length ? rows.map((d, i) => `<tr>
-    <td>${i + 1}</td><td class="co" onclick="pickBizAll(${i})">${esc(d['업체명'])}</td>
-    <td>${esc(d['ITEM현황'])}</td><td>${esc(d['대표이사'])}</td><td style="text-align:left">${esc(d['업종'])}</td>
-    <td>${esc(d['전화번호'])}</td><td>${esc(d['FAX'])}</td><td>${esc(d['총인원'])}</td><td>${esc(d['신용등급'])}</td>
-    <td style="text-align:left;max-width:260px;overflow:hidden;text-overflow:ellipsis" title="${esc(d['주소_본사'])}">${esc(d['주소_본사'])}</td>
-    <td>${esc(d['저장일시'])}</td></tr>`).join('') : '<tr><td colspan="11" class="muted">표시할 업체가 없습니다</td></tr>';
-}
-function pickBizAll(idx) {
-  const d = BIZ_VIEW[idx]; if (!d) return; const name = d['업체명'];
-  fillBizForm(d); $('biz_load_name').value = name; updateBizSummaryCards(); updateBizCharts();
-  toast(`${name} 기본정보를 불러왔습니다.`);
-  document.querySelector('.biz-wrap')?.scrollIntoView({ behavior:'smooth', block:'start' });
+  const q = normName($('bizAllSearch').value);
+  const all = Object.values(DB.biz).sort((a, b) => String(a['업체명']).localeCompare(String(b['업체명']), 'ko'));
+  BIZ_VIEW = all.filter(d => !q || ['업체명','ITEM현황','대표이사','업종'].some(k => normName(d[k]).includes(q)));
+  $('bizAllCount').textContent = BIZ_VIEW.length + '개사';
+  $('bizAllBody').innerHTML = BIZ_VIEW.length ? BIZ_VIEW.map((d, i) => {
+    const r = recordsOf(d['업체명'])[0];
+    return `<tr data-i="${i}">
+    <td>${i + 1}</td><td class="co">${esc(d['업체명'])}</td>
+    <td>${r ? (r.status === '완료' ? gradeBadge(r.grade, true) + ` <span class="mono">${esc(r.total)}</span>` : '<span class="chip prog">진행중</span>') : '<span class="faint">-</span>'}</td>
+    <td>${esc(d['ITEM현황'])}</td><td>${esc(d['대표이사'])}</td>
+    <td>${esc(d['전화번호'])}</td><td>${esc(d['총인원'])}</td>
+    <td class="addr" title="${esc(d['주소_본사'])}">${esc(d['주소_본사'])}</td>
+    <td class="muted" style="font-size:12px">${esc(String(d['저장일시'] || '').slice(0,16))}</td></tr>`; }).join('')
+    : `<tr><td colspan="9" class="muted">${DB.loaded ? '표시할 업체가 없습니다' : '불러오는 중…'}</td></tr>`;
 }
 function downloadBizAllCsv() {
-  if (!BIZ_ALL.length) { toast('먼저 전체 업체를 불러와주세요.', true); return; }
+  const all = Object.values(DB.biz);
+  if (!all.length) { toast('내려받을 데이터가 없습니다.', true); return; }
   const cols = ['업체명','대표이사','주소_본사','주소_공장','전화번호','FAX','총인원','관리직','생산직','품질인원','평균근속연수',
     '이직률_전년도','이직률_당해','노조유무','교대조','업종','신용등급','year1','year2','year3','매출_y1','매출_y2','매출_y3',
     '부채비율_y1','부채비율_y2','부채비율_y3','인원_y1','인원_y2','인원_y3','ITEM현황','비고','저장일시'];
   const cell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-  const csv = '\uFEFF' + [cols.map(cell).join(','), ...BIZ_ALL.map(d => cols.map(k => cell(d[k])).join(','))].join('\r\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8' }));
-  a.download = '업체기본정보_' + new Date().toISOString().slice(0,10) + '.csv'; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}
-// ── 업체명 선택 시 자동 불러오기 ──
-let _bizAutoTimer = null, _bizAutoLast = '';
-function knownCompany(name) {
-  if (!name) return false;
-  if (BIZ_ALL.some(d => d['업체명'] === name)) return true;
-  return [...($('companyList')?.options || [])].some(o => o.value === name);
-}
-async function autoLoadBiz(name) {
-  name = String(name || '').trim();
-  if (!knownCompany(name)) { _bizAutoLast = ''; return; }
-  if (name === _bizAutoLast || getUrl().length < 30) return;
-  _bizAutoLast = name;
-  let d = null;
-  try { const r = await apiGet({ action:'getBizInfo', company:name }); if (r.result === 'ok') d = r; } catch (e) {}
-  if (!d) d = BIZ_ALL.find(x => x['업체명'] === name);
-  if (!d) { _bizAutoLast = ''; return; }
-  if ($('biz_업체명').value.trim() !== name && $('biz_load_name').value.trim() !== name) return;
-  fillBizForm(d); $('biz_업체명').value = name; $('biz_load_name').value = name;
-  updateBizSummaryCards(); updateBizCharts();
-  toast(`${name} 기본정보를 자동으로 불러왔습니다.`);
-}
-function bizAutoHook(id) {
-  const el = $(id); if (!el) return;
-  const run = () => { clearTimeout(_bizAutoTimer); _bizAutoTimer = setTimeout(() => autoLoadBiz(el.value), 250); };
-  el.addEventListener('input', run); el.addEventListener('change', run);
-}
-document.addEventListener('DOMContentLoaded', () => { bizAutoHook('biz_업체명'); bizAutoHook('biz_load_name'); });
-async function loadBizInfo() {
-  const company = $('biz_load_name').value.trim();
-  if (!company) { toast('불러올 업체명을 입력해주세요.', true); return; }
-  if (!requireUrl()) return;
-  try {
-    const r = await apiGet({ action:'getBizInfo', company });
-    if (r.result === 'ok') { fillBizForm(r); toast(`${company} 기본정보를 불러왔습니다.`); }
-    else toast('저장된 정보가 없습니다: ' + company, true);
-  } catch (e) { toast('불러오기 실패: ' + e.message, true); }
+  dlCsv([cols.map(cell).join(','), ...all.map(d => cols.map(k => cell(d[k])).join(','))].join('\r\n'), '업체기본정보_' + today() + '.csv');
 }
 
 // ══════════════════════════════════════
 // 시작
 // ══════════════════════════════════════
 document.addEventListener('DOMContentLoaded', () => {
-  if (SCRIPT_URL) $('globalScriptUrl').value = SCRIPT_URL;
+  $('globalScriptUrl').value = getUrl();
   $('gradeLegendHome').innerHTML = ['A','B','C','D','E'].map(L =>
     `<div style="background:var(--g${L}-s);color:var(--g${L})"><b>${L}</b><span style="color:var(--ink-2)">${gradeRange[L]}</span><br><small class="muted">${gradeShort[L]}</small></div>`).join('');
+  makePicker('companyName', onEvalCompanyPick, { team:true, onInput:() => { saveDraft(); $('evalInfo').innerHTML = ''; } });
+  makePicker('biz_업체명', onBizPick, { onInput:updateBizSummaryCards });
+  $('evalDate').addEventListener('change', () => { saveDraft(); showEvalInfo(); });
+  $('summaryTableBody').addEventListener('click', e => {
+    const el = e.target.closest('[data-act]'); if (!el) return;
+    const d = viewRows[+el.dataset.i]; if (!d) return;
+    if (el.dataset.act === 'detail') openDetail(d.company, d.date);
+    if (el.dataset.act === 'check') { const m = getCheckedMap(); m[rowKey(d)] = !m[rowKey(d)]; saveCheckedMap(m); renderStats(); filterList(); }
+    if (el.dataset.act === 'status') toggleStatus(d);
+  });
+  $('bizAllBody').addEventListener('click', e => { const tr = e.target.closest('tr[data-i]'); if (!tr) return; const d = BIZ_VIEW[+tr.dataset.i]; if (d) { onBizPick(d['업체명']); document.querySelector('.biz-wrap')?.scrollIntoView({ behavior:'smooth', block:'start' }); } });
+  document.querySelector('.biz-wrap').addEventListener('input', e => { if (e.target.id !== 'biz_업체명') bizDirty = true; });
+  window.addEventListener('beforeunload', e => { if (bizDirty && currentView === 'biz') { e.preventDefault(); e.returnValue = ''; } });
+  // 팀 바로가기: ...html#구매
+  const h = decodeURIComponent(location.hash.slice(1));
   renderNav();
-  testConnection(false);
+  if (loadBootCache()) setConn('', '저장된 목록 표시 중 · 동기화 중...');
+  if (teamCfg[h] || h === 'dashboard' || h === 'biz') go(h);
+  syncAll(false);
+  setInterval(() => { if (document.visibilityState === 'visible' && currentView === 'dashboard') syncAll(); }, 120000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && DB.loaded) syncAll(); });
 });
 </script>
 </body>
